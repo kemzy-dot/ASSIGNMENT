@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple to-do list app built with HTML, CSS, and JavaScript only." />
+  <title>My To-Do Lists</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="brand">
+      <button id="btnToggleLists" class="icon-btn" aria-label="Toggle lists" title="Toggle lists">☰</button>
+      <span class="brand-icon">📋</span>
+      <h1>LISTS APP</h1>
+    </div>
+    <div class="header-actions">
+      <span id="themeLabel" class="theme-label">Light</span>
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle theme" title="Toggle light/dark mode">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- ===== Lists sidebar ===== -->
+    <aside id="listsPanel" class="lists-panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Your Lists</h2>
+        <button id="btnNewList" class="btn primary small" title="Create a new list">+ New</button>
+      </div>
+      <ul id="listsContainer" class="lists"></ul>
+      <p id="listsEmptyMsg" class="lists-empty" hidden>No lists yet — click "+ New" to create one!</p>
+    </aside>
+
+    <!-- ===== Items / list editor ===== -->
+    <section id="itemsPanel" class="items-panel">
+
+      <div id="emptyListState" class="empty-state">
+        <span class="empty-icon">🗂️</span>
+        <h3>Select a list</h3>
+        <p>Pick a list from the sidebar to view and manage its tasks.</p>
+      </div>
+
+      <div id="listView" class="list-view" hidden>
+        <header class="list-header">
+          <div class="list-heading">
+            <h2 id="listTitle">List</h2>
+            <span id="itemCount" class="item-count"></span>
+          </div>
+          <div class="list-actions">
+            <button id="btnClearDone" class="btn" title="Remove completed tasks">✅ Clear done</button>
+            <button id="btnRename" class="btn" title="Rename this list">✏️ Rename</button>
+            <button id="btnDeleteList" class="btn danger" title="Delete this list">🗑️ Delete</button>
+          </div>
+        </header>
+
+        <form id="addItemForm" class="add-task" autocomplete="off">
+          <input id="newItemInput" type="text" placeholder="Add a New Task..." maxlength="120" />
+          <select id="newItemSize" aria-label="Default text size">
+            <option value="title" class="opt-title">Title</option>
+            <option value="subtitle" class="opt-subtitle">Sub-Title</option>
+            <option value="heading" class="opt-heading">Heading</option>
+            <option value="subheading" class="opt-subheading">Sub-Heading</option>
+            <option value="section" class="opt-section">Section</option>
+            <option value="subsection" class="opt-subsection">Sub-Section</option>
+            <option value="body" class="opt-body" selected>Body</option>
+          </select>
+          <button type="submit" class="btn primary">Add Task</button>
+        </form>
+
+        <ul id="itemsList" class="items"></ul>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ===== Mobile drawer backdrop ===== -->
+  <div id="backdrop" class="scrim" hidden></div>
+
+  <!-- ===== Generic input modal ===== -->
+  <div id="modalOverlay" class="modal-overlay" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle">Rename</h3>
+      <input id="modalInput" type="text" maxlength="80" autocomplete="off" />
+      <div class="modal-actions">
+        <button id="modalCancel" class="btn">Cancel</button>
+        <button id="modalOk" class="btn primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
